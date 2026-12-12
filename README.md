@@ -4,11 +4,39 @@
 
 | Package | Type | Description |
 | --- | --- | --- |
+| [`acal`](https://github.com/KorigamiK/acal) | Formula, macOS | Fast Apple Calendar CLI for humans and coding agents, with daily rhythm planning. |
 | [`amail`](https://github.com/KorigamiK/amail) | Formula, macOS | Fast Apple Mail CLI for humans and coding agents. |
 | [`focusclock`](https://github.com/KorigamiK/focusclock) | Formula, macOS | Native clock overlay that floats above all windows to help you focus. |
 | [`researchpocket`](https://github.com/ResearchPocket/researchpocket.github.io) | Formula, macOS | Local-first personal library for saving, curating, and syncing URLs. |
 | [`sioyek-open`](https://github.com/KorigamiK/sioyek-open) | Formula, macOS | Open arXiv papers, web PDFs, and local PDFs in Sioyek from a browser bookmarklet. |
 | [`supermoan`](https://github.com/KorigamiK/supermoan) | Cask, macOS | Native C++ natural dictation. |
+
+## acal
+
+Install it, allow Calendar access, and look at your week:
+
+```sh
+brew install korigamik/tap/acal
+acal auth
+acal week
+```
+
+acal reads the calendars you have checked in Calendar.app (iCloud, Google,
+Exchange) through EventKit. It adds, edits and deletes events with sensible
+defaults, finds free time, and lays out a daily rhythm of work, gym and personal
+blocks around your real meetings (`acal rhythm init`, then `acal plan`).
+Homebrew builds it from source with Swift, so the Xcode Command Line Tools are
+required; full Xcode isn't.
+
+To let coding agents use it, link the bundled skill:
+
+```sh
+ln -s "$(brew --prefix)/share/acal/skills/acal" ~/.claude/skills/acal
+ln -s "$(brew --prefix)/share/acal/skills/acal" ~/.agents/skills/acal
+```
+
+See the [project documentation](https://github.com/KorigamiK/acal) for
+configuration, the rhythm format and agent usage.
 
 ## FocusClock
 
